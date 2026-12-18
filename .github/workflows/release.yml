@@ -1,0 +1,29 @@
+name: Release (SemVer)
+
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: 'Incremento semântico da versão (minor, major ou patch)'
+        required: true
+        default: 'minor'
+        type: choice
+        options:
+          - minor
+          - major
+          - patch
+      dry_run:
+        description: 'Simular sem publicar'
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    uses: wagnermarques/fzl-fund-ui/.github/workflows/reusable-release.yml@main
+    with:
+      bump: ${{ inputs.bump }}
+      dry_run: ${{ inputs.dry_run }}

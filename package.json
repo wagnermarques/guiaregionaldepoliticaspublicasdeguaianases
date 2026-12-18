@@ -13,10 +13,11 @@
   ],
   "scripts": {
     "dev": "vite",
-    "build": "npm run build --workspace=@fzl/webcomponents-lit --if-present && vite build",
+    "build": "npm run build --workspace=@fzl/design-tokens --if-present && npm run build --workspace=@fzl/webcomponents-lit --if-present && vite build",
     "preview": "vite preview",
     "serve": "npm run build && npm run preview",
-    "icons": "appshell-generate-icons"
+    "icons": "appshell-generate-icons",
+    "release": "appshell-release"
   },
   "dependencies": {
     "@fzl/webcomponents-lit": "*",
