@@ -4,19 +4,16 @@ on:
   push:
     branches:
       - main
-      - release
-    tags:
-      - 'v*.*.*'
   workflow_dispatch:
     inputs:
       target_ref:
         description: 'Branch ou tag para deploy/rollback no GitHub Pages'
         required: true
-        default: 'release'
+        default: 'main'
         type: choice
         options:
-          - 'release'
           - 'main'
+          - 'release'
 
 permissions:
   contents: read
@@ -48,7 +45,6 @@ jobs:
 
       - name: Build
         env:
-          APPSHELL_RELEASE_VERSION: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
           VITE_BASE_PATH: /${{ github.event.repository.name }}/
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
